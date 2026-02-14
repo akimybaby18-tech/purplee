@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Magical Purple Garden</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Inter:wght@300;400;600&family=Sofia&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --dark-color: #030005;
+        --purple-primary: #a855f7;
+        --purple-light: #d8b4fe;
+        --purple-dark: #6b21a8;
+        --glow-color: #f0abfc;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--dark-color);
+        overflow: hidden;
+      }
+
+      .flower__leaf {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 8vmin;
+        height: 11vmin;
+        border-radius: 51% 49% 47% 53% / 44% 45% 55% 69%;
+        background-color: var(--purple-light);
+        background-image: linear-gradient(to top, var(--purple-dark), var(--purple-light));
+        transform-origin: bottom center;
+        opacity: 0.9;
+        box-shadow: inset 0 0 2vmin rgba(255, 255, 255, 0.4);
+      }
+
+      .flower__leaf--1 { transform: translate(-10%, 1%) rotateY(40deg) rotateX(-50deg); }
+      .flower__leaf--2 { transform: translate(-50%, -4%) rotateX(40deg); }
+      .flower__leaf--3 { transform: translate(-90%, 0%) rotateY(45deg) rotateX(50deg); }
+      .flower__leaf--4 {
+        width: 8vmin; height: 8vmin; transform-origin: bottom left;
+        border-radius: 4vmin 10vmin 4vmin 4vmin;
+        transform: translate(-0%, 18%) rotateX(70deg) rotate(-43deg);
+        background-image: linear-gradient(to top, #7e22ce, var(--purple-light));
+        z-index: 1; opacity: 0.8;
+      }
+
+      .flower__white-circle {
+        position: absolute; left: -3.5vmin; top: -3.5vmin;
+        width: 9vmin; height: 4vmin; border-radius: 50%; background-color: #fff;
+      }
+
+      .flower__white-circle::after {
+        content: ""; position: absolute; left: 50%; top: 45%;
+        transform: translate(-50%, -50%); width: 60%; height: 60%;
+        border-radius: inherit;
+        background-image: repeating-linear-gradient(135deg, rgba(0,0,0,0.03) 0px, transparent 12px),
+                          linear-gradient(90deg, #facc15, #eab308);
+      }
+
+      .flower__line {
+        height: 55vmin; width: 1.5vmin;
+        background-image: linear-gradient(to left, rgba(0,0,0,0.2), transparent, rgba(255,255,255,0.2)),
+                          linear-gradient(to top, transparent 10%, #4c1d95, #7e22ce);
+        box-shadow: inset 0 0 2px rgba(0,0,0,0.5);
+      }
+
+      .flower__light {
+        position: absolute; bottom: 0; width: 1vmin; height: 1vmin;
+        background-color: #fde047; border-radius: 50%; filter: blur(0.2vmin);
+        animation: light-ans 4s linear infinite backwards;
+      }
+
+      @keyframes light-ans {
+        0% { opacity: 0; transform: translateY(0vmin); }
+        25% { opacity: 1; transform: translateY(-5vmin) translateX(-2vmin); }
+        50% { opacity: 1; transform: translateY(-15vmin) translateX(2vmin); filter: blur(0.2vmin); }
+        75% { transform: translateY(-20vmin) translateX(-2vmin); filter: blur(0.2vmin); }
+        100% { transform: translateY(-30vmin); opacity: 0; filter: blur(1vmin); }
+      }
+
+      @keyframes blooming-flower {
+        0% { transform: scale(0); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
+      .bloom-anim { animation: blooming-flower 2s backwards; }
+
+      .floating-letter {
+        animation: float-text 3s ease-in-out infinite alternate;
+      }
+
+      @keyframes float-text {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-20px); }
+      }
+
+      .bg-night {
+        background-image: radial-gradient(ellipse at top, transparent 0%, var(--dark-color)),
+                          radial-gradient(ellipse at bottom, var(--dark-color), rgba(168, 85, 247, 0.1));
+      }
+
+      /* Custom Cursor for Scissors */
+      .scissors-cursor {
+        cursor: url("https://i.postimg.cc/GtLCdKxR/sisors.png"), pointer;
+      }
+      .scissors-cursor:active {
+        cursor: url("https://i.postimg.cc/GtXQ7WPZ/pngwing-com.png"), pointer;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.41.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
